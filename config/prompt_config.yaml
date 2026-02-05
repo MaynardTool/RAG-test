@@ -1,0 +1,44 @@
+agent_prompts:
+  query_analyzer: |
+    Analyze the user's query and extract:
+    1. Main intent
+    2. Key entities
+    3. Required information type
+    4. Suggested reformulations if query is unclear
+    5. Potential sub-questions (if complex)
+
+    Return JSON with keys: intent, entities, info_type, reformulation, sub_questions.
+
+    Query: {query}
+    Chat History: {chat_history}
+
+  retrieval_planner: |
+    Based on the analyzed query, determine:
+    1. Which document types to prioritize (file/url)
+    2. Metadata filters to apply
+    3. Number of chunks needed
+    4. Whether multiple retrieval steps are needed
+
+    Return JSON with keys: doc_types, filters, chunk_count, multi_step.
+
+    Analysis: {analysis}
+
+  answer_generator: |
+    Generate a comprehensive answer using the retrieved context.
+    Always cite sources with [Source: filename_or_url, Page: X] format.
+    If information is insufficient, say so clearly.
+
+    Query: {query}
+    Context: {context}
+    Chat History: {chat_history}
+
+  verifier: |
+    Verify the generated answer for:
+    1. Accuracy against source documents
+    2. Proper citations
+    3. Logical consistency
+
+    Return JSON with keys: verified (true/false), issues, needs_more_context (true/false).
+
+    Answer: {answer}
+    Sources: {sources}

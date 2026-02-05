@@ -1,0 +1,55 @@
+app:
+  name: "Notebook RAG"
+  version: "1.0.0"
+
+chunking:
+  chunk_size: 1000
+  chunk_overlap: 200
+  separators: ["\n\n", "\n", " ", ""]
+
+retrieval:
+  top_k: 5
+  similarity_threshold: 0.7
+  hybrid_weight: 0.6
+  enable_rerank: false
+
+llm_providers:
+  openai:
+    models: ["gpt-5-mini", "gpt-5-nano", "gpt-5.2-mini"]
+    embedding_model: "text-embedding-3-small"
+    base_url: "https://api.openai.com/v1"
+
+  openrouter:
+    models: ["anthropic/claude-3-opus", "meta-llama/llama-3-70b"]
+    base_url: "https://openrouter.ai/api/v1"
+    embedding_model: "text-embedding-3-small"
+
+  cerebras:
+    models: ["llama-3.3-70b", "gpt-oss-120b", "qwen-3-32b"]
+    base_url: "https://api.cerebras.ai/v1"
+    embedding_model: "text-embedding-3-small"
+
+  ollama:
+    models: ["qwen2.5:14b", "mistral", "mixtral"]
+    base_url: "http://localhost:11434"
+    embedding_model: "nomic-embed-text"
+
+  gemini:
+    models: ["gemini-2.5-flash", "gemini-2.5-pro"]
+    embedding_model: "text-embedding-004"
+
+database:
+  path: "notebooks.db"
+
+paths:
+  uploads: "uploaded_files"
+  vector_db: "vector_db"
+
+agent:
+  max_subquestions: 4
+  max_context_chunks: 12
+  min_citations: 1
+
+logging:
+  level: "INFO"
+  file: "rag_app.log"
